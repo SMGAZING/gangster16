@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>online-battle</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a0a2a, #0a0a0a); /* Dark futuristic background */
+            color: #00ffff; /* Cyan text color */
+            font-family: 'Orbitron', sans-serif; /* Futuristic font */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Hide scrollbars */
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; /* Cyan glow */
+            margin-bottom: 20px;
+        }
+
+        div {
+            background-color: rgba(0, 255, 255, 0.1); /* Semi-transparent cyan background */
+            border: 1px solid #00ffff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+            box-shadow: 0 0 15px #00ffff;
+            text-align: center;
+        }
+
+        /* Import futuristic font (e.g., Google Fonts) */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+        .add-friends-button {
+            background-color: #00ffff; /* Cyan background */
+            color: #0a0a0a; /* Dark text */
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; /* Glowing effect */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .add-friends-button:hover {
+            background-color: #00e6e6;
+            box-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
+        }
+
+        /* Futuristic Back Button Styles */
+        .futuristic-back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .futuristic-back a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #000;
+            color: #0ff;
+            border: 2px solid #0ff;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 10px #0ff;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .futuristic-back a:hover {
+            background-color: #0ff;
+            color: #000;
+            box-shadow: 0 0 20px #0ff, 0 0 30px #0ff, 0 0 40px #0ff;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Futuristic Back Button -->
+    <div class="futuristic-back">
+        <a href="#" onclick="history.back(); return false;">← BACK</a>
+    </div>
+
+    <pre>
+        <h1>Online Now:</h1>
+              <div>
+                <h1>No one Online</h1>
+              </div>
+
+            <a href="add freinds.html">
+                  <button class="add-friends-button">+Add freinds</button>
+            </a>
+    </pre>
+    
+</body>
+</html>

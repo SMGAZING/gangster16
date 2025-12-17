@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <!-- Use Tailwind CSS for a clean and modern look -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .glow-1 {
+            box-shadow: 0 0 15px #38bdf8, 0 0 20px #38bdf8;
+        }
+        .glow-2 {
+            box-shadow: 0 0 15px #22d3ee, 0 0 20px #22d3ee;
+        }
+        .glow-3 {
+            box-shadow: 0 0 15px #a78bfa, 0 0 20px #a78bfa;
+        }
+        .back-button {
+            display: inline-block;
+            background-color: #00ffff;
+            color: #0a0a0a;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            font-family: 'Share Tech Mono', monospace;
+            cursor: pointer;
+            border-radius: 5px;
+            text-decoration: none;
+            box-shadow: 0 0 8px #00ffff, 0 0 15px #00ffff;
+            transition: all 0.3s ease;
+            margin-bottom: 20px; /* Space between button and leaderboard */
+        }
+
+        .back-button:hover {
+            background-color: #00e6e6;
+            box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200 flex flex-col items-center justify-center min-h-screen p-4">
+
+    <!-- Back Button -->
+    <a href="javascript:history.back()" class="back-button">Back</a>
+
+    <!-- Side-by-side Leaderboards Wrapper -->
+    <div class="w-full max-w-5xl flex flex-col md:flex-row items-stretch justify-center gap-6">
+        <!-- Leaderboard Container -->
+        <div class="w-full max-w-md bg-slate-800 rounded-2xl shadow-2xl p-6 border-2 border-slate-700 flex-1">
+            <h1 class="text-3xl font-bold text-center text-cyan-400 mb-6 tracking-wide">🏆 Streak</h1>
+
+            <!-- Leaderboard List -->
+            <div id="leaderboard-list" class="space-y-4">
+                <!-- Leaderboard items will be dynamically generated here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Second Leaderboard Container -->
+        <div class="w-full max-w-md bg-slate-800 rounded-2xl shadow-2xl p-6 border-2 border-slate-700 flex-1">
+            <h2 class="text-3xl font-bold text-center text-cyan-400 mb-6 tracking-wide">City</h2>
+
+            <!-- Second Leaderboard List -->
+            <div id="leaderboard-list-2" class="space-y-4">
+                <!-- Leaderboard items will be dynamically generated here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for the streak leaderboard
+        const players = [
+            { name: "Prime Goku", streak: 18 },
+            { name: "Gangster", streak: 12 },
+            { name: "Demon Slyer", streak: 12 },
+            { name: "Nahan", streak: 1 },
+        ];
+
+        // Sample data for the score leaderboard
+        const scores = [
+            { name: "Demon Slyer", score: 2000 },
+            { name: "prime goku", score: 600 },
+            { name: "gangster", score: 190 },
+
+        ];
+
+        // Generic function to render a leaderboard into a container
+        function renderList(containerId, entries, valueKey) {
+            const listContainer = document.getElementById(containerId);
+            listContainer.innerHTML = '';
+
+            // Sort by provided value key (desc)
+            entries.sort((a, b) => b[valueKey] - a[valueKey]);
+
+            entries.forEach((entry, index) => {
+                const position = index + 1;
+                const positionClasses = {
+                    1: "bg-cyan-600 text-black font-bold glow-1",
+                    2: "bg-sky-600 text-black font-bold glow-2",
+                    3: "bg-indigo-600 text-black font-bold glow-3",
+                };
+
+                // Determine the background color and text color for the position
+                const positionBgClass = positionClasses[position] || "bg-slate-700 text-slate-300";
+                
+                // Add a glow class for the top 3 items
+                const itemGlowClass = position <= 3 ? `glow-${position}` : '';
+
+                // Create a div for the leaderboard item
+                const itemElement = document.createElement('div');
+                itemElement.className = `flex items-center justify-between p-4 rounded-xl transition-all duration-300 transform hover:scale-105 ${position > 3 ? 'bg-slate-800' : 'bg-slate-800'} border-2 border-slate-700 ${itemGlowClass}`;
+                itemElement.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <!-- Position Circle -->
+                        <div class="w-8 h-8 flex items-center justify-center rounded-full text-sm ${positionBgClass}">
+                            ${position}
+                        </div>
+                        <!-- Player Name -->
+                        <span class="text-lg text-slate-100 font-medium">${entry.name}</span>
+                    </div>
+                    <!-- Streak Count -->
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-emerald-400">${entry[valueKey]}</span>
+                    </div>
+                `;
+                listContainer.appendChild(itemElement);
+            });
+        }
+
+        // Render both leaderboards when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            renderList('leaderboard-list', players, 'streak');
+            renderList('leaderboard-list-2', scores, 'score');
+        });
+    </script>
+</body>
+</html>

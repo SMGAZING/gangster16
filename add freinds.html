@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>add freinds</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0f17;
+            --grid: rgba(255, 255, 255, 0.05);
+            --text: #e6f3ff;
+            --muted: #9fb3c8;
+            --accent: #00e5ff;
+            --accent-2: #7b61ff;
+            --card: rgba(255, 255, 255, 0.06);
+            --card-stroke: rgba(255, 255, 255, 0.12);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background:
+                radial-gradient(1200px 600px at 15% 10%, rgba(0, 229, 255, 0.10), transparent 60%),
+                radial-gradient(900px 500px at 85% 80%, rgba(123, 97, 255, 0.12), transparent 60%),
+                var(--bg);
+            font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            display: grid;
+            place-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Futuristic floor grid */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            top: 40vh;
+            background-image:
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 48px 48px;
+            transform: perspective(700px) rotateX(60deg);
+            transform-origin: top; 
+            filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.15));
+            pointer-events: none;
+        }
+
+        /* Ambient moving glow */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: -20%;
+            background: radial-gradient(800px 800px at var(--x, 20%) var(--y, 30%), rgba(0, 229, 255, 0.08), transparent 60%);
+            animation: drift 12s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes drift {
+            0% { --x: 20%; --y: 30%; }
+            50% { --x: 80%; --y: 60%; }
+            100% { --x: 40%; --y: 20%; }
+        }
+
+        .wrap {
+            width: min(92vw, 720px);
+            padding: 28px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+            backdrop-filter: blur(12px) saturate(120%);
+            -webkit-backdrop-filter: blur(12px) saturate(120%);
+            border: 1px solid var(--card-stroke);
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.04) inset,
+                0 30px 60px rgba(0, 0, 0, 0.45),
+                0 0 32px rgba(0, 229, 255, 0.12),
+                0 0 48px rgba(123, 97, 255, 0.10);
+            position: relative;
+        }
+
+        /* Animated top accent line */
+        .wrap::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            top: 10px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+            filter: drop-shadow(0 0 6px rgba(0,229,255,0.6));
+            opacity: .9;
+            animation: sweep 3.5s linear infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes sweep {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        header {
+            display: grid;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Orbitron", "Space Grotesk", system-ui, sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            text-shadow:
+                0 0 10px rgba(0, 229, 255, 0.5),
+                0 0 30px rgba(123, 97, 255, 0.3);
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        label {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--card-stroke);
+            background: rgba(255,255,255,0.06);
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        input::placeholder { color: #a6b7ca; }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(0,229,255,0.15), 0 0 24px rgba(0,229,255,0.25) inset;
+            background: rgba(255,255,255,0.08);
+        }
+
+        button[type="submit"] {
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 0;
+            font-weight: 600;
+            color: #021016;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 10px 24px rgba(0,229,255,0.25), 0 0 18px rgba(123,97,255,0.25);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            white-space: nowrap;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(0,229,255,0.28), 0 0 22px rgba(123,97,255,0.30);
+            filter: brightness(1.05);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+            filter: brightness(0.98);
+        }
+
+        /* Subtle cathode scan-lines for a retro-future feel */
+        .scan {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                180deg,
+                rgba(255,255,255,0.03) 0px,
+                rgba(255,255,255,0.03) 1px,
+                transparent 3px,
+                transparent 6px
+            );
+            mix-blend-mode: overlay;
+            opacity: 0.35;
+            animation: flicker 6s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 0.38; }
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 520px) {
+            .input-row { grid-template-columns: 1fr; }
+            button[type="submit"] { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <h1>Add freinds</h1>
+            <h1 class="subtitle">send screen shot to mentor</h1>
+        </header>
+        <form action="" autocomplete="off">
+            <label for="hi">Name</label>
+            <div class="input-row">
+                <input type="text" name="name" id="hi" placeholder="add your friends name">
+                <button type="submit">Send</button>
+            </div>
+        </form>
+    </div>
+    <div class="scan"></div>
+</body>
+</html>
